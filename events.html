@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events & Speaking — The Relevant Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+ :root {
+ --ink:#0d0d0d; --paper:#f5f0e8; --gold:#c9a84c; --gold-light:#e8c97a;
+ --warm:#1a1612; --warm-2:#221d14; --deep:#0f0d0a;
+ --bg:#faf7f2; --text:#1c1812; --muted:#6b6355;
+ --rule:rgba(28,24,18,0.1); --gold-rule:rgba(201,168,76,0.2);
+ }
+ * { margin:0; padding:0; box-sizing:border-box; }
+ html { scroll-behavior:smooth; }
+ body { background:var(--deep); color:var(--paper); font-family:'DM Sans',sans-serif; font-weight:300; overflow-x:hidden; }
+ body::after { content:''; position:fixed; inset:0; pointer-events:none; z-index:999; opacity:0.03; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+ nav { position:fixed; top:0; width:100%; z-index:100; height:64px; background:rgba(8,6,4,0.97); backdrop-filter:blur(16px); border-bottom:1px solid var(--gold-rule); display:flex; align-items:center; justify-content:space-between; padding:0 56px; }
+ .nav-brand { display:flex; align-items:center; text-decoration:none; }
+ .nav-links { display:flex; gap:28px; list-style:none; }
+ .nav-links a { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,240,232,0.5); text-decoration:none; transition:color 0.2s; }
+ .nav-links a:hover, .nav-links a.active { color:var(--gold); }
+ .nav-cta { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; border:1px solid var(--gold); color:var(--gold); padding:8px 18px; text-decoration:none; transition:all 0.2s; }
+ .nav-cta:hover { background:var(--gold); color:var(--ink); }
+
+ /* HERO */
+ .hero { padding-top:64px; min-height:60vh; display:flex; align-items:flex-end; position:relative; overflow:hidden; }
+ .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.08) 0%, transparent 60%); }
+ .hero-inner { max-width:1280px; margin:0 auto; padding:80px 56px; position:relative; z-index:2; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:end; }
+ .eyebrow { font-size:0.6rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; display:flex; align-items:center; gap:12px; }
+ .eyebrow::before { content:''; width:24px; height:1px; background:var(--gold); }
+ .hero-h1 { font-family:'Playfair Display',serif; font-size:clamp(2.4rem,5vw,3.8rem); font-weight:800; line-height:1.05; letter-spacing:-0.02em; margin-bottom:20px; }
+ .hero-h1 em { font-style:italic; color:var(--gold-light); }
+ .hero-deck { font-size:0.92rem; line-height:1.8; color:rgba(245,240,232,0.55); margin-bottom:36px; }
+ .btn-primary { background:var(--gold); color:var(--ink); padding:14px 32px; font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; font-weight:500; text-decoration:none; display:inline-block; transition:background 0.2s; border:none; cursor:pointer; }
+ .btn-primary:hover { background:var(--gold-light); }
+ .btn-ghost { border:1px solid rgba(245,240,232,0.2); color:rgba(245,240,232,0.55); padding:14px 24px; font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; transition:all 0.2s; display:inline-block; margin-left:12px; }
+ .btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+
+ /* SPEAKER BIO CARD */
+ .speaker-card { background:linear-gradient(145deg, var(--warm), var(--warm-2)); border:1px solid var(--gold-rule); padding:40px; position:relative; overflow:hidden; }
+ .speaker-card::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(201,168,76,0.08), transparent 70%); }
+ .speaker-avatar { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--warm-2), #2a2218); border:2px solid rgba(201,168,76,0.3); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:800; color:var(--gold); margin-bottom:20px; }
+ .speaker-name { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; margin-bottom:4px; }
+ .speaker-title { font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+ .speaker-bio { font-size:0.82rem; line-height:1.72; color:rgba(245,240,232,0.55); margin-bottom:24px; }
+ .speaker-topics { display:flex; gap:8px; flex-wrap:wrap; }
+ .topic-tag { font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; border:1px solid var(--gold-rule); color:rgba(245,240,232,0.45); padding:5px 12px; }
+
+ /* UPCOMING EVENTS */
+ .events-section { max-width:1280px; margin:0 auto; padding:80px 56px; }
+ .section-header { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:48px; border-bottom:1px solid rgba(245,240,232,0.07); padding-bottom:16px; }
+ .section-label { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:600; }
+ .section-link { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); text-decoration:none; }
+
+ .events-list { display:flex; flex-direction:column; gap:1px; }
+ .event-card { display:grid; grid-template-columns:100px 1fr auto; gap:32px; align-items:center; background:var(--warm); padding:32px 36px; cursor:pointer; transition:background 0.2s; }
+ .event-card:hover { background:var(--warm-2); }
+ .event-date { text-align:center; }
+ .event-month { font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; display:block; }
+ .event-day { font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:800; color:var(--paper); line-height:1; }
+ .event-year { font-size:0.62rem; color:rgba(245,240,232,0.3); display:block; margin-top:2px; }
+ .event-info {}
+ .event-type { font-size:0.58rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; display:block; }
+ .event-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; margin-bottom:8px; }
+ .event-meta { display:flex; gap:20px; }
+ .event-meta-item { font-size:0.72rem; color:rgba(245,240,232,0.4); display:flex; align-items:center; gap:6px; }
+ .event-meta-item::before { content:''; width:4px; height:4px; border-radius:50%; background:rgba(245,240,232,0.2); }
+ .event-actions { display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+ .event-btn { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; border:1px solid rgba(201,168,76,0.3); color:var(--gold); padding:9px 18px; text-decoration:none; transition:all 0.2s; white-space:nowrap; display:inline-block; }
+ .event-btn:hover { background:var(--gold); color:var(--ink); }
+ .event-btn.sold-out { border-color:rgba(245,240,232,0.1); color:rgba(245,240,232,0.25); pointer-events:none; }
+ .event-status { font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,240,232,0.25); text-align:center; }
+ .event-status.few { color:#c9844c; }
+
+ /* PAST EVENTS */
+ .past-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(245,240,232,0.04); }
+ .past-card { padding:28px; background:var(--deep); }
+ .past-date { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(245,240,232,0.25); margin-bottom:10px; display:block; }
+ .past-title { font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:600; margin-bottom:6px; color:rgba(245,240,232,0.6); }
+ .past-venue { font-size:0.72rem; color:rgba(245,240,232,0.3); }
+
+ /* BOOKING FORM */
+ .booking-section { background:linear-gradient(160deg, var(--warm) 0%, var(--warm-2) 100%); border-top:1px solid var(--gold-rule); }
+ .booking-inner { max-width:1280px; margin:0 auto; padding:80px 56px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+ .booking-left {}
+ .booking-eyebrow { font-size:0.6rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--gold); margin-bottom:20px; display:flex; align-items:center; gap:12px; }
+ .booking-eyebrow::before { content:''; width:24px; height:1px; background:var(--gold); }
+ .booking-h2 { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:800; line-height:1.1; margin-bottom:16px; }
+ .booking-h2 em { font-style:italic; color:var(--gold-light); }
+ .booking-p { font-size:0.88rem; line-height:1.8; color:rgba(245,240,232,0.5); margin-bottom:32px; }
+ .speaks-on { display:flex; flex-direction:column; gap:12px; }
+ .speaks-item { display:flex; gap:14px; align-items:start; }
+ .speaks-icon { width:32px; height:32px; border:1px solid var(--gold-rule); display:flex; align-items:center; justify-content:center; font-size:0.9rem; flex-shrink:0; }
+ .speaks-text { font-size:0.84rem; line-height:1.6; color:rgba(245,240,232,0.55); }
+ .speaks-text strong { color:var(--gold); font-weight:500; display:block; margin-bottom:2px; }
+
+ /* BOOKING FORM FIELDS */
+ .booking-form { display:flex; flex-direction:column; gap:16px; }
+ .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+ .form-group { display:flex; flex-direction:column; gap:6px; }
+ .form-label { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,240,232,0.4); }
+ .form-label span { color:var(--gold); }
+ .form-input, .form-select, .form-textarea { background:rgba(245,240,232,0.05); border:1px solid rgba(245,240,232,0.1); padding:12px 16px; color:var(--paper); font-family:'DM Sans',sans-serif; font-size:0.88rem; outline:none; transition:border-color 0.2s; width:100%; }
+ .form-input:focus, .form-select:focus, .form-textarea:focus { border-color:rgba(201,168,76,0.5); }
+ .form-input::placeholder, .form-textarea::placeholder { color:rgba(245,240,232,0.2); }
+ .form-select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; background-color:rgba(245,240,232,0.05); padding-right:36px; cursor:pointer; }
+ .form-select option { background:var(--warm); }
+ .form-textarea { min-height:120px; resize:vertical; line-height:1.65; }
+ .form-submit { background:var(--gold); color:var(--ink); border:none; padding:14px 32px; font-family:'DM Sans',sans-serif; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; font-weight:500; cursor:pointer; transition:background 0.2s; align-self:start; }
+ .form-submit:hover { background:var(--gold-light); }
+ .form-note { font-size:0.68rem; color:rgba(245,240,232,0.25); line-height:1.55; }
+
+ /* TESTIMONIAL */
+ .testimonials { max-width:1280px; margin:0 auto; padding:0 56px 80px; }
+ .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(245,240,232,0.04); }
+ .testi-card { background:var(--deep); padding:36px 32px; }
+ .testi-quote { font-size:2.5rem; color:var(--gold); opacity:0.3; font-family:'Playfair Display',serif; line-height:1; margin-bottom:14px; }
+ .testi-text { font-family:'DM Serif Display',serif; font-size:0.92rem; font-style:italic; line-height:1.65; color:rgba(245,240,232,0.7); margin-bottom:20px; }
+ .testi-name { font-size:0.7rem; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; }
+ .testi-role { font-size:0.65rem; color:rgba(245,240,232,0.3); margin-top:4px; }
+
+ footer { background:#080604; border-top:1px solid var(--gold-rule); padding:48px 56px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; max-width:100%; }
+ .footer-brand { font-family:'Playfair Display',serif; font-size:0.95rem; color:var(--gold); }
+ .footer-links { display:flex; gap:20px; list-style:none; flex-wrap:wrap; }
+ .footer-links a { font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,240,232,0.3); text-decoration:none; transition:color 0.2s; }
+ .footer-links a:hover { color:var(--paper); }
+ .footer-copy { font-size:0.62rem; color:rgba(245,240,232,0.2); }
+
+ @media(max-width:768px) {
+ nav { padding:0 20px; } .nav-links { display:none; }
+ .hero-inner { grid-template-columns:1fr; padding:56px 24px; gap:40px; }
+ .events-section { padding:56px 24px; }
+ .event-card { grid-template-columns:72px 1fr; gap:20px; padding:24px; }
+ .event-actions { display:none; }
+ .past-grid { grid-template-columns:1fr; }
+ .booking-inner { grid-template-columns:1fr; padding:56px 24px; gap:48px; }
+ .testimonials { padding:0 24px 56px; }
+ .testi-grid { grid-template-columns:1fr; }
+ footer { padding:40px 24px; flex-direction:column; align-items:flex-start; }
+ .form-row { grid-template-columns:1fr; }
+ }
+</style>
+</head>
+<body>
+
+<nav>
+ <a href="relevant-leader-redesign.html" class="nav-brand">
+ <svg width="220" height="46" viewBox="0 0 220 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <rect x="0" y="4" width="2.5" height="22" fill="#c9a84c"/>
+ <rect x="0" y="13" width="10" height="2.5" fill="#c9a84c"/>
+ <text x="16" y="16" font-family="'Playfair Display', Georgia, serif" font-size="6.5" letter-spacing="3" fill="#f5f0e8" font-weight="400" opacity="0.55">THE</text>
+ <text x="16" y="31" font-family="'Playfair Display', Georgia, serif" font-size="16" letter-spacing="-0.3" fill="#f5f0e8" font-weight="800">RELEVANT <tspan fill="#c9a84c" font-style="italic">Leader</tspan></text>
+ <text x="16" y="43" font-family="'Playfair Display', Georgia, serif" font-size="7.5" letter-spacing="1.5" fill="#f5f0e8" font-weight="400" opacity="0.35" font-style="italic">Where Faith Influences Culture</text>
+ </svg>
+ </a>
+ <ul class="nav-links">
+ <li><a href="#">Faith</a></li>
+ <li><a href="#">Culture</a></li>
+ <li><a href="#">Leadership</a></li>
+ <li><a href="#">Podcast</a></li>
+ <li><a href="#" class="active">Events</a></li>
+ </ul>
+ <a href="#booking" class="nav-cta">Book Dr. Varr</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-bg"></div>
+ <div class="hero-inner">
+ <div>
+ <div class="eyebrow">Events & Speaking</div>
+ <h1 class="hero-h1">Bringing the<br><em>conversation</em><br>to your stage</h1>
+ <p class="hero-deck">Dr. Darlingston P. Varr speaks at conferences, churches, leadership summits, and corporate events on faith, culture, leadership, and justice. Booking inquiries welcome.</p>
+ <a href="#booking" class="btn-primary">Book Dr. Varr</a>
+ <a href="#upcoming" class="btn-ghost">Upcoming Events</a>
+ </div>
+ <div class="speaker-card">
+ <div class="speaker-avatar">D</div>
+ <div class="speaker-name">Dr. Darlingston P. Varr, DLS</div>
+ <div class="speaker-title">Author · Theologian · Speaker</div>
+ <p class="speaker-bio">Dr. Varr brings decades of pastoral wisdom, theological depth, and cultural engagement to every stage. His talks are accessible, challenging, and spiritually grounded — the kind that stay with audiences long after the event ends.</p>
+ <div class="speaker-topics">
+ <span class="topic-tag">Faith & Culture</span>
+ <span class="topic-tag">Leadership</span>
+ <span class="topic-tag">Justice</span>
+ <span class="topic-tag">Spiritual Formation</span>
+ <span class="topic-tag">Church & Society</span>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- UPCOMING EVENTS -->
+<section class="events-section" id="upcoming">
+ <div class="section-header">
+ <h2 class="section-label">Upcoming Events</h2>
+ <a href="#booking" class="section-link">Book for Your Event →</a>
+ </div>
+
+ <div class="events-list">
+ <div class="event-card">
+ <div class="event-date">
+ <span class="event-month">Mar</span>
+ <div class="event-day">22</div>
+ <span class="event-year">2026</span>
+ </div>
+ <div class="event-info">
+ <span class="event-type">Conference · Keynote</span>
+ <div class="event-title">Faith & Leadership Summit 2026</div>
+ <div class="event-meta">
+ <span class="event-meta-item">Washington, D.C.</span>
+ <span class="event-meta-item">9:00 AM – 12:00 PM</span>
+ <span class="event-meta-item">Grace Covenant Church</span>
+ </div>
+ </div>
+ <div class="event-actions">
+ <a href="#" class="event-btn">Register →</a>
+ <span class="event-status few">Few spots left</span>
+ </div>
+ </div>
+
+ <div class="event-card">
+ <div class="event-date">
+ <span class="event-month">Apr</span>
+ <div class="event-day">05</div>
+ <span class="event-year">2026</span>
+ </div>
+ <div class="event-info">
+ <span class="event-type">Church · Sunday Message</span>
+ <div class="event-title">When Faith Meets the Real World</div>
+ <div class="event-meta">
+ <span class="event-meta-item">Atlanta, GA</span>
+ <span class="event-meta-item">10:30 AM</span>
+ <span class="event-meta-item">Redemption Church ATL</span>
+ </div>
+ </div>
+ <div class="event-actions">
+ <a href="#" class="event-btn">Get Directions →</a>
+ <span class="event-status">Open · Free</span>
+ </div>
+ </div>
+
+ <div class="event-card">
+ <div class="event-date">
+ <span class="event-month">May</span>
+ <div class="event-day">17</div>
+ <span class="event-year">2026</span>
+ </div>
+ <div class="event-info">
+ <span class="event-type">Workshop · Full Day</span>
+ <div class="event-title">Leading Through Cultural Change — A Full-Day Workshop</div>
+ <div class="event-meta">
+ <span class="event-meta-item">Charlotte, NC</span>
+ <span class="event-meta-item">9:00 AM – 5:00 PM</span>
+ <span class="event-meta-item">City Leadership Center</span>
+ </div>
+ </div>
+ <div class="event-actions">
+ <a href="#" class="event-btn">Register →</a>
+ <span class="event-status">Open</span>
+ </div>
+ </div>
+
+ <div class="event-card">
+ <div class="event-date">
+ <span class="event-month">Jun</span>
+ <div class="event-day">28</div>
+ <span class="event-year">2026</span>
+ </div>
+ <div class="event-info">
+ <span class="event-type">Corporate · Leadership Day</span>
+ <div class="event-title">Character-Led Leadership — Corporate Keynote</div>
+ <div class="event-meta">
+ <span class="event-meta-item">New York, NY</span>
+ <span class="event-meta-item">Private Event</span>
+ </div>
+ </div>
+ <div class="event-actions">
+ <a href="#booking" class="event-btn">Inquire →</a>
+ <span class="event-status sold-out">Invite Only</span>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- PAST EVENTS -->
+<section style="max-width:1280px; margin:0 auto; padding:0 56px 80px;">
+ <div class="section-header">
+ <h2 class="section-label">Past Events</h2>
+ </div>
+ <div class="past-grid">
+ <div class="past-card">
+ <span class="past-date">November 2025</span>
+ <div class="past-title">National Prayer Breakfast — Keynote</div>
+ <div class="past-venue">Washington, D.C.</div>
+ </div>
+ <div class="past-card">
+ <span class="past-date">September 2025</span>
+ <div class="past-title">Gospel & Culture Conference</div>
+ <div class="past-venue">Chicago, IL</div>
+ </div>
+ <div class="past-card">
+ <span class="past-date">July 2025</span>
+ <div class="past-title">African Diaspora Leadership Forum</div>
+ <div class="past-venue">Houston, TX</div>
+ </div>
+ <div class="past-card">
+ <span class="past-date">April 2025</span>
+ <div class="past-title">Pastors & Leaders Summit</div>
+ <div class="past-venue">Dallas, TX</div>
+ </div>
+ <div class="past-card">
+ <span class="past-date">February 2025</span>
+ <div class="past-title">Black History Month Series</div>
+ <div class="past-venue">Baltimore, MD</div>
+ </div>
+ <div class="past-card">
+ <span class="past-date">January 2025</span>
+ <div class="past-title">New Year Leadership Intensive</div>
+ <div class="past-venue">Virtual</div>
+ </div>
+ </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+ <div class="section-header">
+ <h2 class="section-label">What Event Hosts Say</h2>
+ </div>
+ <div class="testi-grid">
+ <div class="testi-card">
+ <div class="testi-quote">"</div>
+ <p class="testi-text">Dr. Varr had our congregation on the edge of their seats. He brings a rare combination of scholarly depth and pastoral warmth that speaks to everyone in the room.</p>
+ <div class="testi-name">Pastor Michael Johnson</div>
+ <div class="testi-role">Senior Pastor, Covenant Church</div>
+ </div>
+ <div class="testi-card">
+ <div class="testi-quote">"</div>
+ <p class="testi-text">We booked Dr. Varr for our corporate leadership day and the feedback was unanimous — people said it was the most substantive and inspiring session we've ever hosted.</p>
+ <div class="testi-name">Sandra Williams</div>
+ <div class="testi-role">VP of Culture, Fortune 500 Company</div>
+ </div>
+ <div class="testi-card">
+ <div class="testi-quote">"</div>
+ <p class="testi-text">His keynote at our conference was the most talked-about session of the weekend. We're already planning to bring him back next year.</p>
+ <div class="testi-name">Dr. Angela Moore</div>
+ <div class="testi-role">Conference Director</div>
+ </div>
+ </div>
+</div>
+
+<!-- BOOKING FORM -->
+<section class="booking-section" id="booking">
+ <div class="booking-inner">
+ <div class="booking-left">
+ <div class="booking-eyebrow">Speaking Inquiries</div>
+ <h2 class="booking-h2">Book Dr. Varr<br>for your <em>event</em></h2>
+ <p class="booking-p">Whether you're planning a conference keynote, a Sunday message, a leadership workshop, or a corporate event, we'd love to hear from you. Complete the form below and we'll respond within 48 hours.</p>
+ <div class="speaks-on">
+ <div class="speaks-item">
+ <div class="speaks-icon">✝</div>
+ <div class="speaks-text"><strong>Faith & Spiritual Formation</strong>Navigating belief in a complex world, scripture and contemporary life, the practice of faith.</div>
+ </div>
+ <div class="speaks-item">
+ <div class="speaks-icon">△</div>
+ <div class="speaks-text"><strong>Leadership & Character</strong>Leading with integrity, building trust, character formation, servant leadership.</div>
+ </div>
+ <div class="speaks-item">
+ <div class="speaks-icon">◉</div>
+ <div class="speaks-text"><strong>Faith & Culture</strong>Christianity and contemporary culture, the church in society, race and faith.</div>
+ </div>
+ <div class="speaks-item">
+ <div class="speaks-icon">⚖</div>
+ <div class="speaks-text"><strong>Justice & Community</strong>Biblical justice, community building, the church's role in social healing.</div>
+ </div>
+ </div>
+ </div>
+
+ <form class="booking-form" onsubmit="handleBookingSubmit(event)">
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">First Name <span>*</span></label>
+ <input type="text" class="form-input" placeholder="First name" required>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Last Name <span>*</span></label>
+ <input type="text" class="form-input" placeholder="Last name" required>
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Email <span>*</span></label>
+ <input type="email" class="form-input" placeholder="your@email.com" required>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Organization / Church / Company <span>*</span></label>
+ <input type="text" class="form-input" placeholder="Your organization" required>
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Event Type <span>*</span></label>
+ <select class="form-select" required>
+ <option value="" disabled selected>Select type</option>
+ <option>Conference / Keynote</option>
+ <option>Church / Sunday Message</option>
+ <option>Workshop / Training</option>
+ <option>Corporate Event</option>
+ <option>Commencement / Graduation</option>
+ <option>Private / Other</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Event Date <span>*</span></label>
+ <input type="date" class="form-input" required>
+ </div>
+ </div>
+ <div class="form-row">
+ <div class="form-group">
+ <label class="form-label">Expected Attendance</label>
+ <select class="form-select">
+ <option value="" disabled selected>Audience size</option>
+ <option>Under 100</option>
+ <option>100 – 500</option>
+ <option>500 – 1,000</option>
+ <option>1,000 – 5,000</option>
+ <option>5,000+</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Location / Format</label>
+ <select class="form-select">
+ <option value="" disabled selected>In-person or virtual</option>
+ <option>In-Person</option>
+ <option>Virtual / Online</option>
+ <option>Hybrid</option>
+ </select>
+ </div>
+ </div>
+ <div class="form-group">
+ <label class="form-label">Tell us about your event</label>
+ <textarea class="form-textarea" placeholder="Describe your event, the audience, and what you're hoping Dr. Varr will address..."></textarea>
+ </div>
+ <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+ <button type="submit" class="form-submit">Send Inquiry →</button>
+ <p class="form-note">We respond within 48 hours.<br>All inquiries are confidential.</p>
+ </div>
+ </form>
+ </div>
+</section>
+
+<footer>
+ <div class="footer-brand">The Relevant Leader</div>
+ <ul class="footer-links">
+ <li><a href="#">Home</a></li>
+ <li><a href="#">Articles</a></li>
+ <li><a href="#">Podcast</a></li>
+ <li><a href="#">Shop</a></li>
+ <li><a href="#">About</a></li>
+ <li><a href="#">Contact</a></li>
+ </ul>
+ <span class="footer-copy">© 2026 Relevant Leader Network</span>
+</footer>
+
+<script>
+ function handleBookingSubmit(e) {
+ e.preventDefault();
+ e.target.innerHTML = `
+ <div style="text-align:center; padding:48px 0;">
+ <div style="font-size:2rem; margin-bottom:16px;">✦</div>
+ <div style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--gold-light); margin-bottom:12px;">Inquiry received!</div>
+ <p style="font-size:0.85rem; line-height:1.7; color:rgba(245,240,232,0.5);">Thank you for reaching out. We'll be in touch within 48 hours to discuss your event.</p>
+ </div>`;
+ }
+</script>
+</body>
+</html>

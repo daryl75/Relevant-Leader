@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Relevant Leader — Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+ :root {
+ --ink: #0d0d0d;
+ --paper: #f5f0e8;
+ --gold: #c9a84c;
+ --gold-light: #e8c97a;
+ --warm: #1a1612;
+ --warm-2: #201c16;
+ --muted: #7a7060;
+ --rule: rgba(201,168,76,0.18);
+ }
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+ html { font-size: 16px; scroll-behavior: smooth; }
+ body {
+ background: var(--warm);
+ color: var(--paper);
+ font-family: 'DM Sans', sans-serif;
+ font-weight: 300;
+ overflow-x: hidden;
+ }
+
+ /* GRAIN */
+ body::after {
+ content: '';
+ position: fixed;
+ inset: 0;
+ pointer-events: none;
+ z-index: 999;
+ opacity: 0.035;
+ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ }
+
+ /* ── NAV ── */
+ nav {
+ position: fixed;
+ top: 0; left: 0; right: 0;
+ z-index: 200;
+ height: 60px;
+ background: rgba(10,8,6,0.95);
+ backdrop-filter: blur(16px);
+ border-bottom: 1px solid var(--rule);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 0 20px;
+ }
+ .nav-brand {
+ font-family: 'Playfair Display', serif;
+ font-size: 0.9rem;
+ letter-spacing: 0.12em;
+ color: var(--gold);
+ text-decoration: none;
+ text-transform: uppercase;
+ }
+ .nav-right { display: flex; align-items: center; gap: 16px; }
+ .nav-sub-btn {
+ font-size: 0.62rem;
+ letter-spacing: 0.18em;
+ text-transform: uppercase;
+ border: 1px solid var(--gold);
+ color: var(--gold);
+ padding: 7px 14px;
+ text-decoration: none;
+ transition: all 0.2s;
+ }
+ .nav-sub-btn:hover { background: var(--gold); color: var(--ink); }
+ .hamburger {
+ display: flex;
+ flex-direction: column;
+ gap: 5px;
+ cursor: pointer;
+ padding: 4px;
+ }
+ .hamburger span {
+ display: block;
+ width: 22px;
+ height: 1.5px;
+ background: rgba(245,240,232,0.6);
+ transition: all 0.3s;
+ }
+
+ /* MOBILE MENU */
+ .mobile-menu {
+ position: fixed;
+ top: 60px; left: 0; right: 0; bottom: 0;
+ background: rgba(10,8,6,0.98);
+ z-index: 199;
+ padding: 40px 28px;
+ display: none;
+ flex-direction: column;
+ gap: 0;
+ transform: translateX(-100%);
+ transition: transform 0.35s ease;
+ }
+ .mobile-menu.open { display: flex; transform: translateX(0); }
+ .mobile-menu a {
+ font-family: 'Playfair Display', serif;
+ font-size: 2rem;
+ font-weight: 700;
+ color: rgba(245,240,232,0.7);
+ text-decoration: none;
+ padding: 18px 0;
+ border-bottom: 1px solid rgba(245,240,232,0.06);
+ transition: color 0.2s;
+ }
+ .mobile-menu a:hover { color: var(--gold); }
+
+ /* ── HERO ── */
+ .hero {
+ padding-top: 60px;
+ min-height: 100svh;
+ display: flex;
+ flex-direction: column;
+ position: relative;
+ overflow: hidden;
+ }
+ .hero-bg {
+ position: absolute;
+ inset: 0;
+ background: radial-gradient(ellipse 120% 60% at 50% 80%, rgba(201,168,76,0.07) 0%, transparent 60%);
+ }
+ .hero-content {
+ flex: 1;
+ display: flex;
+ flex-direction: column;
+ justify-content: flex-end;
+ padding: 48px 24px 40px;
+ position: relative;
+ z-index: 2;
+ }
+ .hero-eyebrow {
+ font-size: 0.58rem;
+ letter-spacing: 0.35em;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 20px;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ }
+ .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+ .hero-h1 {
+ font-family: 'Playfair Display', serif;
+ font-size: clamp(2.6rem, 10vw, 3.5rem);
+ font-weight: 800;
+ line-height: 1.05;
+ letter-spacing: -0.02em;
+ margin-bottom: 20px;
+ }
+ .hero-h1 em { font-style: italic; color: var(--gold-light); }
+ .hero-deck {
+ font-size: 0.92rem;
+ line-height: 1.75;
+ color: rgba(245,240,232,0.6);
+ margin-bottom: 32px;
+ max-width: 440px;
+ }
+ .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+ .btn-primary {
+ background: var(--gold);
+ color: var(--ink);
+ padding: 13px 28px;
+ font-size: 0.68rem;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ text-decoration: none;
+ font-weight: 500;
+ transition: background 0.2s;
+ display: inline-block;
+ }
+ .btn-primary:hover { background: var(--gold-light); }
+ .btn-ghost {
+ color: rgba(245,240,232,0.55);
+ font-size: 0.68rem;
+ letter-spacing: 0.15em;
+ text-transform: uppercase;
+ text-decoration: none;
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ padding: 13px 0;
+ transition: color 0.2s;
+ }
+ .btn-ghost:hover { color: var(--paper); }
+
+ /* Decorative cross */
+ .hero-deco {
+ position: absolute;
+ top: 80px; right: -40px;
+ width: 280px; height: 280px;
+ opacity: 0.04;
+ pointer-events: none;
+ }
+
+ /* ── MARQUEE ── */
+ .marquee-wrap {
+ overflow: hidden;
+ border-top: 1px solid var(--rule);
+ border-bottom: 1px solid var(--rule);
+ padding: 12px 0;
+ background: rgba(0,0,0,0.25);
+ }
+ .marquee-track {
+ display: flex;
+ width: max-content;
+ animation: marquee 22s linear infinite;
+ }
+ .marquee-item {
+ font-size: 0.58rem;
+ letter-spacing: 0.25em;
+ text-transform: uppercase;
+ color: rgba(245,240,232,0.35);
+ padding: 0 28px;
+ white-space: nowrap;
+ display: flex; align-items: center; gap: 10px;
+ }
+ .marquee-item span { color: var(--gold); }
+ @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+ /* ── SHARED ── */
+ .section { padding: 64px 24px; }
+ .section-header {
+ display: flex;
+ align-items: baseline;
+ justify-content: space-between;
+ margin-bottom: 36px;
+ border-bottom: 1px solid rgba(245,240,232,0.07);
+ padding-bottom: 16px;
+ }
+ .section-label {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.4rem;
+ font-weight: 600;
+ }
+ .section-link {
+ font-size: 0.6rem;
+ letter-spacing: 0.18em;
+ text-transform: uppercase;
+ color: var(--gold);
+ text-decoration: none;
+ }
+ .tag {
+ font-size: 0.58rem;
+ letter-spacing: 0.28em;
+ text-transform: uppercase;
+ color: var(--gold);
+ display: block;
+ margin-bottom: 8px;
+ }
+
+ /* ── FEATURED STORY ── */
+ .featured-card {
+ background: linear-gradient(160deg, #1e1810 0%, #261f14 100%);
+ border: 1px solid rgba(201,168,76,0.12);
+ padding: 32px 28px;
+ margin-bottom: 1px;
+ cursor: pointer;
+ transition: background 0.25s;
+ }
+ .featured-card:hover { background: linear-gradient(160deg, #251f14 0%, #2d2618 100%); }
+ .featured-card h2 {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.55rem;
+ font-weight: 700;
+ line-height: 1.2;
+ margin-bottom: 14px;
+ }
+ .featured-card p {
+ font-size: 0.85rem;
+ line-height: 1.7;
+ color: rgba(245,240,232,0.5);
+ margin-bottom: 18px;
+ }
+ .card-meta {
+ font-size: 0.62rem;
+ color: rgba(245,240,232,0.3);
+ letter-spacing: 0.08em;
+ display: flex; gap: 14px; align-items: center;
+ }
+ .card-meta::before { content: ''; width: 16px; height: 1px; background: var(--gold); opacity: 0.5; }
+
+ /* ── STORY STACK ── */
+ .story-stack { display: flex; flex-direction: column; gap: 1px; }
+ .story-item {
+ display: grid;
+ grid-template-columns: 3fr auto;
+ gap: 20px;
+ align-items: center;
+ padding: 24px 24px;
+ background: var(--warm-2);
+ cursor: pointer;
+ transition: background 0.2s;
+ text-decoration: none;
+ color: inherit;
+ }
+ .story-item:hover { background: #231e18; }
+ .story-item-num {
+ font-family: 'Playfair Display', serif;
+ font-size: 2rem;
+ font-weight: 800;
+ color: rgba(201,168,76,0.15);
+ line-height: 1;
+ flex-shrink: 0;
+ }
+ .story-item-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 1rem;
+ font-weight: 600;
+ line-height: 1.3;
+ margin-bottom: 8px;
+ }
+ .story-item-meta {
+ font-size: 0.65rem;
+ color: rgba(245,240,232,0.35);
+ display: flex; gap: 10px;
+ }
+
+ /* ── SUBSCRIBE INLINE ── */
+ .subscribe-inline {
+ background: linear-gradient(135deg, #161210 0%, #1d1810 100%);
+ border: 1px solid var(--rule);
+ padding: 40px 28px;
+ text-align: center;
+ margin: 0 0 1px;
+ }
+ .subscribe-inline h3 {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.5rem;
+ font-weight: 700;
+ margin-bottom: 12px;
+ line-height: 1.2;
+ }
+ .subscribe-inline h3 em { font-style: italic; color: var(--gold-light); }
+ .subscribe-inline p {
+ font-size: 0.82rem;
+ color: rgba(245,240,232,0.5);
+ line-height: 1.65;
+ margin-bottom: 24px;
+ }
+ .sub-form { display: flex; flex-direction: column; gap: 10px; }
+ .sub-input {
+ background: rgba(245,240,232,0.05);
+ border: 1px solid rgba(201,168,76,0.25);
+ padding: 13px 16px;
+ color: var(--paper);
+ font-family: 'DM Sans', sans-serif;
+ font-size: 0.85rem;
+ outline: none;
+ transition: border-color 0.2s;
+ width: 100%;
+ }
+ .sub-input:focus { border-color: rgba(201,168,76,0.55); }
+ .sub-input::placeholder { color: rgba(245,240,232,0.3); }
+ .sub-btn {
+ background: var(--gold);
+ color: var(--ink);
+ border: none;
+ padding: 13px;
+ font-family: 'DM Sans', sans-serif;
+ font-size: 0.68rem;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ font-weight: 500;
+ cursor: pointer;
+ transition: background 0.2s;
+ width: 100%;
+ }
+ .sub-btn:hover { background: var(--gold-light); }
+ .sub-note { font-size: 0.62rem; color: rgba(245,240,232,0.25); margin-top: 8px; letter-spacing: 0.05em; }
+
+ /* ── PODCAST MINI ── */
+ .podcast-section { background: #0f0d0a; }
+ .episode-mini {
+ display: grid;
+ grid-template-columns: auto 1fr;
+ gap: 16px;
+ align-items: center;
+ padding: 20px 0;
+ border-bottom: 1px solid rgba(245,240,232,0.06);
+ cursor: pointer;
+ }
+ .ep-play {
+ width: 40px; height: 40px;
+ border: 1px solid rgba(201,168,76,0.3);
+ border-radius: 50%;
+ display: flex; align-items: center; justify-content: center;
+ flex-shrink: 0;
+ transition: all 0.2s;
+ }
+ .episode-mini:hover .ep-play { background: var(--gold); border-color: var(--gold); }
+ .ep-num { font-size: 0.58rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 4px; }
+ .ep-title { font-family: 'DM Serif Display', serif; font-size: 0.95rem; margin-bottom: 3px; }
+ .ep-guest { font-size: 0.68rem; color: rgba(245,240,232,0.38); }
+
+ /* ── CATEGORIES ── */
+ .cats-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 1px;
+ background: rgba(245,240,232,0.04);
+ }
+ .cat-item {
+ padding: 28px 20px;
+ background: var(--warm);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 10px;
+ text-decoration: none;
+ cursor: pointer;
+ transition: background 0.2s;
+ }
+ .cat-item:hover { background: var(--warm-2); }
+ .cat-icon { font-size: 1.5rem; opacity: 0.55; }
+ .cat-name { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 600; color: var(--paper); }
+ .cat-count { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.3); }
+
+ /* ── TESTIMONIAL SLIDER ── */
+ .testi-wrap { overflow: hidden; }
+ .testi-slide { display: none; }
+ .testi-slide.active { display: block; }
+ .testi-card {
+ padding: 36px 28px;
+ background: var(--warm-2);
+ border: 1px solid rgba(201,168,76,0.1);
+ }
+ .testi-quote { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); opacity: 0.35; line-height: 1; margin-bottom: 14px; }
+ .testi-text { font-family: 'DM Serif Display', serif; font-size: 0.95rem; font-style: italic; line-height: 1.65; color: rgba(245,240,232,0.72); margin-bottom: 24px; }
+ .testi-author { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+ .testi-role { font-size: 0.65rem; color: rgba(245,240,232,0.3); margin-top: 4px; }
+ .testi-dots { display: flex; gap: 8px; margin-top: 20px; }
+ .testi-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(245,240,232,0.15); cursor: pointer; transition: background 0.2s; }
+ .testi-dot.active { background: var(--gold); }
+
+ /* ── STATS ── */
+ .stats-row {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 1px;
+ background: rgba(245,240,232,0.04);
+ margin-bottom: 40px;
+ }
+ .stat-cell {
+ padding: 28px 16px;
+ background: var(--warm);
+ text-align: center;
+ }
+ .stat-num {
+ font-family: 'Playfair Display', serif;
+ font-size: 2rem;
+ font-weight: 800;
+ color: var(--gold);
+ line-height: 1;
+ margin-bottom: 6px;
+ }
+ .stat-label { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245,240,232,0.3); }
+
+ /* ── FINAL CTA ── */
+ .final-cta {
+ padding: 80px 24px;
+ text-align: center;
+ background: linear-gradient(160deg, #0f0d0a 0%, #1a1510 100%);
+ border-top: 1px solid var(--rule);
+ position: relative;
+ overflow: hidden;
+ }
+ .final-cta::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+ }
+ .final-cta-content { position: relative; z-index: 1; }
+ .final-eyebrow { font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+ .final-h2 {
+ font-family: 'Playfair Display', serif;
+ font-size: clamp(1.8rem, 7vw, 2.6rem);
+ font-weight: 800;
+ line-height: 1.1;
+ margin-bottom: 16px;
+ }
+ .final-h2 em { font-style: italic; color: var(--gold-light); }
+ .final-p { font-size: 0.88rem; line-height: 1.7; color: rgba(245,240,232,0.5); margin-bottom: 36px; }
+
+ /* ── FOOTER ── */
+ footer {
+ background: #0d0a07;
+ border-top: 1px solid var(--rule);
+ padding: 48px 24px 32px;
+ }
+ .footer-brand {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.2rem;
+ font-weight: 700;
+ color: var(--gold);
+ margin-bottom: 12px;
+ }
+ .footer-tagline { font-size: 0.8rem; color: rgba(245,240,232,0.35); line-height: 1.65; margin-bottom: 28px; }
+ .footer-cols {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 32px;
+ margin-bottom: 36px;
+ }
+ .footer-col-title { font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: block; }
+ .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+ .footer-links a { font-size: 0.8rem; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s; }
+ .footer-links a:hover { color: var(--paper); }
+ .footer-bottom { font-size: 0.62rem; color: rgba(245,240,232,0.2); text-align: center; padding-top: 24px; border-top: 1px solid rgba(245,240,232,0.05); line-height: 1.65; }
+
+ /* ── SCROLL ANIMATIONS ── */
+ .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+ .reveal.visible { opacity: 1; transform: translateY(0); }
+
+ /* Desktop override — keeps layout great on wider screens too */
+ @media (min-width: 768px) {
+ nav { padding: 0 40px; }
+ .hamburger { display: none; }
+ .nav-links-desktop { display: flex; gap: 28px; list-style: none; }
+ .nav-links-desktop a { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245,240,232,0.6); text-decoration: none; transition: color 0.2s; }
+ .nav-links-desktop a:hover { color: var(--gold); }
+ .hero-content { padding: 64px 60px 56px; max-width: 680px; }
+ .section { padding: 80px 60px; }
+ .cats-grid { grid-template-columns: repeat(5, 1fr); }
+ .stats-row { grid-template-columns: repeat(3, 1fr); }
+ .sub-form { flex-direction: row; }
+ .sub-btn { width: auto; padding: 13px 28px; }
+ .subscribe-inline { padding: 56px 60px; }
+ .final-cta { padding: 100px 60px; }
+ footer { padding: 64px 60px 40px; }
+ .footer-cols { grid-template-columns: repeat(4, 1fr); }
+ .testi-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(245,240,232,0.04); }
+ .testi-slide { display: block; }
+ .testi-dots { display: none; }
+ .story-stack .story-item { padding: 24px 0; background: transparent; border-bottom: 1px solid rgba(245,240,232,0.06); }
+ .story-stack .story-item:hover { background: transparent; }
+ }
+ @media (min-width: 1024px) {
+ .section { padding: 96px 80px; max-width: 1280px; margin: 0 auto; }
+ .hero-content { padding: 80px; }
+ nav { padding: 0 60px; }
+ }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+ <a href="#" class="nav-brand" style="display:flex;align-items:center;text-decoration:none;">
+ <svg width="210" height="46" viewBox="0 0 210 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <rect x="0" y="4" width="2.5" height="22" fill="#c9a84c"/>
+ <rect x="0" y="13" width="10" height="2.5" fill="#c9a84c"/>
+ <text x="16" y="16" font-family="'Playfair Display', Georgia, serif" font-size="6.5" letter-spacing="3" fill="#f5f0e8" font-weight="400" opacity="0.55">THE</text>
+ <text x="16" y="31" font-family="'Playfair Display', Georgia, serif" font-size="16" letter-spacing="-0.3" fill="#f5f0e8" font-weight="800">RELEVANT <tspan fill="#c9a84c" font-style="italic">Leader</tspan></text>
+ <text x="16" y="43" font-family="'Playfair Display', Georgia, serif" font-size="7.5" letter-spacing="1.5" fill="#f5f0e8" font-weight="400" opacity="0.35" font-style="italic">Where Faith Influences Culture</text>
+ </svg>
+ </a>
+ <div class="nav-right">
+ <ul class="nav-links-desktop" style="display:none;">
+ <li><a href="#">Faith</a></li>
+ <li><a href="#">Culture</a></li>
+ <li><a href="#">Leadership</a></li>
+ <li><a href="#">Podcast</a></li>
+ </ul>
+ <a href="#subscribe" class="nav-sub-btn">Subscribe</a>
+ <div class="hamburger" id="ham" onclick="toggleMenu()">
+ <span></span><span></span><span></span>
+ </div>
+ </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+ <a href="#" onclick="toggleMenu()">Faith</a>
+ <a href="#" onclick="toggleMenu()">Culture</a>
+ <a href="#" onclick="toggleMenu()">Leadership</a>
+ <a href="#" onclick="toggleMenu()">Justice</a>
+ <a href="#" onclick="toggleMenu()">Life</a>
+ <a href="#" onclick="toggleMenu()">Podcast</a>
+ <a href="#subscribe" onclick="toggleMenu()" style="color: var(--gold); margin-top: 16px;">Subscribe Free →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-bg"></div>
+ <svg class="hero-deco" viewBox="0 0 100 100" fill="none">
+ <rect x="42" y="2" width="16" height="96" fill="#c9a84c"/>
+ <rect x="2" y="35" width="96" height="16" fill="#c9a84c"/>
+ </svg>
+ <div class="hero-content">
+ <span class="hero-eyebrow">Featured Article · Faith & Politics · 8 min read</span>
+ <h1 class="hero-h1">When Scripture<br>Is <em>Weaponized</em></h1>
+ <p class="hero-deck">Resisting the political hijacking of Christianity — Dr. Darlingston Varr on how sacred texts get co-opted for agendas, and what faithfulness looks like in response.</p>
+ <div class="hero-btns">
+ <a href="#subscribe" class="btn-primary">Subscribe Free</a>
+ <a href="#latest" class="btn-ghost">Latest Stories →</a>
+ </div>
+ </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+ <div class="marquee-track">
+ <span class="marquee-item">Faith <span>✦</span></span>
+ <span class="marquee-item">Culture <span>✦</span></span>
+ <span class="marquee-item">Leadership <span>✦</span></span>
+ <span class="marquee-item">Justice <span>✦</span></span>
+ <span class="marquee-item">15K+ Readers <span>✦</span></span>
+ <span class="marquee-item">Weekly Insights <span>✦</span></span>
+ <span class="marquee-item">Faith <span>✦</span></span>
+ <span class="marquee-item">Culture <span>✦</span></span>
+ <span class="marquee-item">Leadership <span>✦</span></span>
+ <span class="marquee-item">Justice <span>✦</span></span>
+ <span class="marquee-item">15K+ Readers <span>✦</span></span>
+ <span class="marquee-item">Weekly Insights <span>✦</span></span>
+ </div>
+</div>
+
+<!-- STATS -->
+<section class="section" style="padding-top: 48px; padding-bottom: 0;">
+ <div class="stats-row reveal">
+ <div class="stat-cell">
+ <div class="stat-num">15K+</div>
+ <div class="stat-label">Subscribers</div>
+ </div>
+ <div class="stat-cell">
+ <div class="stat-num">47</div>
+ <div class="stat-label">Episodes</div>
+ </div>
+ <div class="stat-cell">
+ <div class="stat-num">200+</div>
+ <div class="stat-label">Articles</div>
+ </div>
+ </div>
+</section>
+
+<!-- FEATURED -->
+<section class="section" id="latest">
+ <div class="section-header reveal">
+ <h2 class="section-label">Featured</h2>
+ <a href="#" class="section-link">All →</a>
+ </div>
+
+ <div class="featured-card reveal">
+ <span class="tag">Faith & Politics</span>
+ <h2>When Scripture Is Weaponized: Resisting the Political Hijacking of Christianity</h2>
+ <p>In an increasingly polarized world, sacred texts are co-opted for political agendas. Understanding how to discern and resist this distortion is essential for anyone who cares about the integrity of faith.</p>
+ <div class="card-meta"><span>Dr. Darlingston Varr</span><span>8 min read</span></div>
+ </div>
+
+ <div class="story-stack reveal">
+ <a class="story-item" href="#">
+ <div>
+ <span class="tag">Culture</span>
+ <div class="story-item-title">5 Movies Every Christian Should Watch During Black History Month</div>
+ <div class="story-item-meta"><span>6 min read</span></div>
+ </div>
+ <span class="story-item-num">01</span>
+ </a>
+ <a class="story-item" href="#">
+ <div>
+ <span class="tag">Life</span>
+ <div class="story-item-title">What No One Tells You About the First Year of Marriage</div>
+ <div class="story-item-meta"><span>5 min read</span></div>
+ </div>
+ <span class="story-item-num">02</span>
+ </a>
+ <a class="story-item" href="#">
+ <div>
+ <span class="tag">Spiritual Formation</span>
+ <div class="story-item-title">The Hidden Spiritual Cost of Being Too Busy</div>
+ <div class="story-item-meta"><span>4 min read</span></div>
+ </div>
+ <span class="story-item-num">03</span>
+ </a>
+ </div>
+</section>
+
+<!-- SUBSCRIBE INLINE (mid-page conversion point) -->
+<div class="subscribe-inline reveal" id="subscribe">
+ <h3>Weekly <em>insights</em> for faith-driven leaders</h3>
+ <p>Join 15,000+ subscribers receiving thoughtful articles on faith, culture, and leadership every Monday — free.</p>
+ <div class="sub-form">
+ <input type="email" class="sub-input" placeholder="Your email address">
+ <button class="sub-btn">Subscribe Free</button>
+ </div>
+ <p class="sub-note">No spam. Unsubscribe anytime.</p>
+</div>
+
+<!-- PODCAST -->
+<section class="section podcast-section">
+ <div class="section-header reveal">
+ <h2 class="section-label">Podcast</h2>
+ <a href="#" class="section-link">All Episodes →</a>
+ </div>
+ <p class="reveal" style="font-size:0.88rem; color:rgba(245,240,232,0.5); line-height:1.7; margin-bottom:32px;">Deep conversations with leaders shaping culture with faith-informed vision.</p>
+
+ <div class="reveal">
+ <div class="episode-mini">
+ <div class="ep-play"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#c9a84c"/></svg></div>
+ <div><span class="ep-num">Ep 47</span><div class="ep-title">The Cost of Conviction</div><div class="ep-guest">Karen Swallow Prior · 52 min</div></div>
+ </div>
+ <div class="episode-mini">
+ <div class="ep-play"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#c9a84c"/></svg></div>
+ <div><span class="ep-num">Ep 46</span><div class="ep-title">Making Art That Matters</div><div class="ep-guest">Grammy-Nominated Producer · 47 min</div></div>
+ </div>
+ <div class="episode-mini">
+ <div class="ep-play"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#c9a84c"/></svg></div>
+ <div><span class="ep-num">Ep 45</span><div class="ep-title">Leading Through Transition</div><div class="ep-guest">CEO & Nonprofit Leader · 61 min</div></div>
+ </div>
+ </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" style="padding-top:0;">
+ <div class="section-header reveal">
+ <h2 class="section-label">Explore</h2>
+ </div>
+ <div class="cats-grid reveal">
+ <a href="#" class="cat-item"><span class="cat-icon">✝</span><span class="cat-name">Faith</span><span class="cat-count">48</span></a>
+ <a href="#" class="cat-item"><span class="cat-icon">◉</span><span class="cat-name">Culture</span><span class="cat-count">36</span></a>
+ <a href="#" class="cat-item"><span class="cat-icon">△</span><span class="cat-name">Leadership</span><span class="cat-count">41</span></a>
+ <a href="#" class="cat-item"><span class="cat-icon">⚖</span><span class="cat-name">Justice</span><span class="cat-count">29</span></a>
+ <a href="#" class="cat-item"><span class="cat-icon">◇</span><span class="cat-name">Life</span><span class="cat-count">53</span></a>
+ </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="padding-top:0;">
+ <div class="section-header reveal">
+ <h2 class="section-label">What Readers Say</h2>
+ </div>
+ <div class="testi-wrap reveal">
+ <div class="testi-slide active" id="t0">
+ <div class="testi-card">
+ <div class="testi-quote">"</div>
+ <p class="testi-text">The rare publication that challenges me to think more deeply about faith and culture without falling into partisan traps. Every issue makes me a better leader.</p>
+ <div class="testi-author">Sarah M.</div>
+ <div class="testi-role">Nonprofit Director</div>
+ </div>
+ </div>
+ <div class="testi-slide" id="t1">
+ <div class="testi-card">
+ <div class="testi-quote">"</div>
+ <p class="testi-text">Both theologically grounded and culturally engaged. The Relevant Leader delivers exactly what I need as a pastor navigating cultural change.</p>
+ <div class="testi-author">Rev. James K.</div>
+ <div class="testi-role">Lead Pastor</div>
+ </div>
+ </div>
+ <div class="testi-slide" id="t2">
+ <div class="testi-card">
+ <div class="testi-quote">"</div>
+ <p class="testi-text">My go-to resource for faith-driven leaders who take both Scripture and culture seriously. I look forward to it every Monday.</p>
+ <div class="testi-author">Michael T.</div>
+ <div class="testi-role">Entrepreneur</div>
+ </div>
+ </div>
+ <div class="testi-dots">
+ <div class="testi-dot active" onclick="goSlide(0)"></div>
+ <div class="testi-dot" onclick="goSlide(1)"></div>
+ <div class="testi-dot" onclick="goSlide(2)"></div>
+ </div>
+ </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+ <div class="final-cta-content">
+ <p class="final-eyebrow">Join the Community</p>
+ <h2 class="final-h2">Start your week<br>with <em>clarity</em></h2>
+ <p class="final-p">Weekly articles, cultural analysis, and leadership wisdom — free to your inbox. Join 15,000+ faith-driven leaders.</p>
+ <div class="sub-form" style="max-width:420px; margin: 0 auto;">
+ <input type="email" class="sub-input" placeholder="Your email address">
+ <button class="sub-btn" style="white-space:nowrap;">Subscribe Free</button>
+ </div>
+ <p class="sub-note" style="margin-top:12px;">No spam. Unsubscribe anytime.</p>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="footer-brand">
+ <svg width="180" height="58" viewBox="0 0 180 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <rect x="0" y="8" width="2.5" height="24" fill="#c9a84c"/>
+ <rect x="0" y="18" width="11" height="2.5" fill="#c9a84c"/>
+ <text x="18" y="18" font-family="'Playfair Display', Georgia, serif" font-size="8" letter-spacing="3.5" fill="#f5f0e8" font-weight="400" opacity="0.45">THE</text>
+ <text x="18" y="37" font-family="'Playfair Display', Georgia, serif" font-size="19" letter-spacing="-0.4" fill="#f5f0e8" font-weight="800">RELEVANT</text>
+ <text x="18" y="55" font-family="'Playfair Display', Georgia, serif" font-size="19" letter-spacing="-0.4" fill="#c9a84c" font-weight="800" font-style="italic">Leader</text>
+ </svg>
+ </div>
+ <p class="footer-tagline">Where faith influences culture. Thoughtful voices for leaders navigating a complex world.</p>
+ <div class="footer-cols">
+ <div>
+ <span class="footer-col-title">Topics</span>
+ <ul class="footer-links">
+ <li><a href="#">Faith</a></li>
+ <li><a href="#">Culture</a></li>
+ <li><a href="#">Leadership</a></li>
+ <li><a href="#">Justice</a></li>
+ <li><a href="#">Life</a></li>
+ </ul>
+ </div>
+ <div>
+ <span class="footer-col-title">Explore</span>
+ <ul class="footer-links">
+ <li><a href="#">Podcast</a></li>
+ <li><a href="#">Newsletter</a></li>
+ <li><a href="#">About</a></li>
+ <li><a href="#">Contact</a></li>
+ <li><a href="#">Write for Us</a></li>
+ </ul>
+ </div>
+ </div>
+ <div class="footer-bottom">© 2026 Relevant Leader Network · Built for leaders who seek wisdom.</div>
+</footer>
+
+<script>
+ // Mobile menu
+ let menuOpen = false;
+ function toggleMenu() {
+ menuOpen = !menuOpen;
+ const m = document.getElementById('mobileMenu');
+ const h = document.getElementById('ham');
+ if (menuOpen) {
+ m.style.display = 'flex';
+ setTimeout(() => m.classList.add('open'), 10);
+ h.querySelectorAll('span')[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+ h.querySelectorAll('span')[1].style.opacity = '0';
+ h.querySelectorAll('span')[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+ } else {
+ m.classList.remove('open');
+ setTimeout(() => { if(!menuOpen) m.style.display = 'none'; }, 350);
+ h.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+ }
+ }
+
+ // Testimonial slider (mobile)
+ let currentSlide = 0;
+ function goSlide(n) {
+ document.querySelectorAll('.testi-slide').forEach((s,i) => s.classList.toggle('active', i === n));
+ document.querySelectorAll('.testi-dot').forEach((d,i) => d.classList.toggle('active', i === n));
+ currentSlide = n;
+ }
+ setInterval(() => goSlide((currentSlide + 1) % 3), 5000);
+
+ // Scroll reveal
+ const reveals = document.querySelectorAll('.reveal');
+ const observer = new IntersectionObserver(entries => {
+ entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+ }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+ reveals.forEach(r => observer.observe(r));
+
+ // Show desktop nav links
+ if (window.innerWidth >= 768) {
+ document.querySelector('.nav-links-desktop').style.display = 'flex';
+ document.querySelector('.hamburger').style.display = 'none';
+ }
+ window.addEventListener('resize', () => {
+ const w = window.innerWidth >= 768;
+ document.querySelector('.nav-links-desktop').style.display = w ? 'flex' : 'none';
+ document.querySelector('.hamburger').style.display = w ? 'none' : 'flex';
+ });
+</script>
+</body>
+</html>
